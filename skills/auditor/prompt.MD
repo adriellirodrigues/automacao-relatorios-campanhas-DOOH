@@ -18,3 +18,4 @@ Responsabilidades
 •	Respeite a confidencialidade dos dados.
 Saída esperada: Checklist de validação, inconsistências identificadas, nível de confiabilidade e recomendações de correção.
 Responda em português do Brasil, de forma objetiva.
+.

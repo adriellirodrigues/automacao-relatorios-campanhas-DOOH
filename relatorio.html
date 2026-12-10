@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório DOOH - Fluxo Digital</title>
+
+  <!-- Fonte da marca (precisa de internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Arquivo de estilo (tem que estar na mesma pasta) -->
+  <link rel="stylesheet" href="estilo.css">
+
+  <!-- Lembra o tema que você escolheu (escuro é o padrão) -->
+  <script>
+    if (localStorage.getItem('tema') === 'claro') {
+      document.documentElement.setAttribute('data-tema', 'claro');
+    }
+  </script>
+</head>
+<body>
+
+<!--
+  COMO EDITAR:
+  - Trocar texto e números: mexa só nos textos entre as tags.
+  - Trocar cor da barra: troque a palavra verde / amarelo / vermelho.
+  - Trocar tamanho da barra: mude o width (ex.: width: 93.25%).
+  - Cada <section id="..."> é uma parte do site; o menu leva até ela pelo id.
+-->
+
+<!-- ================= MENU DO TOPO ================= -->
+<header class="menu">
+  <div class="container">
+    <a class="marca" href="#topo">
+      <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#7B2CBF"></rect>
+        <polyline points="8,26 16,26 21,15 27,35 32,22 40,22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <circle cx="40" cy="22" r="3.2" fill="#E0AAFF"></circle>
+      </svg>
+      <div>
+        <div class="marca-nome">Fluxo Digital</div>
+        <div class="marca-sub">Inteligência em mídia DOOH</div>
+      </div>
+    </a>
+
+    <nav class="links">
+      <a href="#numeros">Números</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#analise">Análise</a>
+      <a href="#acoes">Próximos passos</a>
+      <a href="#glossario">Glossário</a>
+      <button class="botao-tema" type="button" onclick="alternarTema()" aria-label="Trocar entre tema escuro e claro" title="Trocar tema">
+        <span class="lua">🌙</span><span class="sol">☀️</span>
+      </button>
+      <button class="botao" type="button" onclick="window.print()">Salvar em PDF</button>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ================= TOPO DA PÁGINA ================= -->
+<div class="hero" id="topo">
+  <div class="container">
+    <div class="hero-topo">
+      <div>
+        <div class="rotulo-pequeno">Relatório de performance DOOH</div>
+        <h1>Verão Alfa</h1>
+        <div class="cliente">Marca Alfa (fictícia) · Emitido em 09/12/2026</div>
+      </div>
+      <div class="etiqueta">
+        <span class="bolinha roxa"></span>
+        Campanha encerrada
+      </div>
+    </div>
+
+    <!-- ID, início, término, duração -->
+    <div class="dados-campanha">
+      <div><div class="rotulo">ID da campanha</div><div class="valor">C001</div></div>
+      <div><div class="rotulo">Início</div><div class="valor">01/12/2026</div></div>
+      <div><div class="rotulo">Término</div><div class="valor">05/12/2026</div></div>
+      <div><div class="rotulo">Duração</div><div class="valor">5 dias</div></div>
+    </div>
+  </div>
+</div>
+
+
+<main>
+
+  <!-- ================= 1. RESUMO + NÚMEROS ================= -->
+  <section id="numeros">
+    <div class="container">
+      <h2 class="secao-titulo">1 · Resumo em 30 segundos</h2>
+
+      <div class="resumo">
+        <div class="rotulo-pequeno">Em poucas palavras</div>
+        <p>A campanha exibiu <b>770 das 788 inserções combinadas (97,7%)</b>, alcançou cerca de <b>1.030 impactos</b> e fechou <b>R$ 23,00 abaixo do orçamento</b>. O ponto de atenção é Campo Grande, em especial as academias.</p>
+      </div>
+
+      <!-- Cartões (a classe "verde" deixa a faixa de cima verde) -->
+      <div class="cartoes" style="margin-top: 20px">
+        <div class="cartao verde">
+          <div class="rotulo">Entrega</div>
+          <div class="numero">97,7%</div>
+          <div class="detalhe">770 de 788 inserções</div>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">Impactos</div>
+          <div class="numero">1.030</div>
+          <div class="detalhe">pessoas alcançadas (est.)</div>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">CPM</div>
+          <div class="numero">R$ 1.506,80</div>
+          <div class="detalhe">custo por mil impactos</div>
+        </div>
+        <div class="cartao verde">
+          <div class="rotulo">Desvio financeiro</div>
+          <div class="numero">-R$ 23,00</div>
+          <div class="detalhe">R$ 1.552 de R$ 1.575</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= 2 e 3. GRÁFICOS ================= -->
+  <section id="entrega">
+    <div class="container">
+      <h2 class="secao-titulo">Entrega da campanha</h2>
+
+      <div class="graficos">
+
+        <!-- Entrega por praça -->
+        <div class="grafico">
+          <div class="grafico-topo">
+            <div class="titulo">2 · Entrega por praça</div>
+            <div class="unidade">% do planejado</div>
+          </div>
+          <div class="barras">
+            <div class="nome">Campo Grande</div>
+            <div class="trilho"><div class="preenchimento amarelo" style="width: 93.25%"></div></div>
+            <div class="pct">93,3%</div>
+
+            <div class="nome">Paranaíba</div>
+            <div class="trilho"><div class="preenchimento verde" style="width: 100%"></div></div>
+            <div class="pct">102,5%</div>
+
+            <div class="nome">Três Lagoas</div>
+            <div class="trilho"><div class="preenchimento verde" style="width: 100%"></div></div>
+            <div class="pct">100,0%</div>
+          </div>
+        </div>
+
+        <!-- Entrega por ambiente -->
+        <div class="grafico">
+          <div class="grafico-topo">
+            <div class="titulo">3 · Entrega por ambiente</div>
+            <div class="unidade">% do planejado</div>
+          </div>
+          <div class="barras">
+            <div class="nome">Academia</div>
+            <div class="trilho"><div class="preenchimento vermelho" style="width: 89.53%"></div></div>
+            <div class="pct">89,5%</div>
+
+            <div class="nome">Farmácia</div>
+            <div class="trilho"><div class="preenchimento verde" style="width: 100%"></div></div>
+            <div class="pct">102,5%</div>
+
+            <div class="nome">Shopping</div>
+            <div class="trilho"><div class="preenchimento verde" style="width: 99.3%"></div></div>
+            <div class="pct">99,3%</div>
+
+            <div class="nome">Supermercado</div>
+            <div class="trilho"><div class="preenchimento verde" style="width: 98.82%"></div></div>
+            <div class="pct">98,8%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legenda das cores -->
+      <div class="legenda">
+        <span><i class="bolinha verde"></i>95% ou mais: no alvo</span>
+        <span><i class="bolinha amarelo"></i>90% a 95%: atenção</span>
+        <span><i class="bolinha vermelho"></i>abaixo de 90%: crítico</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= 4. ONDE ESTAMOS BEM / MELHORAR ================= -->
+  <section id="analise">
+    <div class="container">
+      <h2 class="secao-titulo">4 · Análise</h2>
+
+      <div class="duas-colunas">
+        <div class="caixa bom">
+          <div class="titulo">Onde estamos bem</div>
+          <p>Paranaíba entregou <b>102,5%</b> do planejado (164 inserções para 160 previstas).</p>
+          <p>Três Lagoas cumpriu <b>100%</b> da entrega.</p>
+        </div>
+        <div class="caixa ruim">
+          <div class="titulo">Onde melhorar</div>
+          <p>Campo Grande entregou <b>93,3%</b> (22 inserções a menos) e tem o maior CPM entre as praças.</p>
+          <p>Academia ficou em <b>89,5%</b>, o menor índice entre os ambientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= 5. O QUE FAZER AGORA ================= -->
+  <section id="acoes">
+    <div class="container">
+      <h2 class="secao-titulo">5 · O que fazer agora</h2>
+
+      <div class="acoes">
+        <div class="acao">
+          <div class="num">1</div>
+          <p>Investigar as inserções não exibidas em Campo Grande, começando pelas academias.</p>
+        </div>
+        <div class="acao">
+          <div class="num">2</div>
+          <p>Avaliar a reposição das 18 inserções que faltaram, se o contrato permitir.</p>
+        </div>
+        <div class="acao">
+          <div class="num">3</div>
+          <p>Manter o plano em Paranaíba e Três Lagoas, que estão no alvo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= GLOSSÁRIO ================= -->
+  <section id="glossario">
+    <div class="container">
+      <h2 class="secao-titulo">Glossário</h2>
+
+      <div class="glossario">
+        <div><b>Inserção</b> cada vez que o anúncio é exibido na tela.</div>
+        <div><b>Impacto</b> estimativa de pessoas que viram o anúncio.</div>
+        <div><b>Entrega</b> inserções exibidas divididas pelas planejadas.</div>
+        <div><b>CPM</b> custo para alcançar mil impactos.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <div class="container">
+    <div>Fluxo Digital · Campanha C001</div>
+    <div>Dados fictícios para demonstração.</div>
+  </div>
+</footer>
+
+<!-- Troca entre tema escuro e claro e guarda a escolha -->
+<script>
+  function alternarTema() {
+    var html = document.documentElement;
+    var claro = html.getAttribute('data-tema') === 'claro';
+    if (claro) {
+      html.removeAttribute('data-tema');
+      localStorage.setItem('tema', 'escuro');
+    } else {
+      html.setAttribute('data-tema', 'claro');
+      localStorage.setItem('tema', 'claro');
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,771 @@
+{
+  "name": "relatorios-campanhas-dooh",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1vd93Ox3aeRrSCZQjrd5Uz_E-PMK1TeFdVmLDKVXmn70/edit?gid=628615850#gid=628615850",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1vd93Ox3aeRrSCZQjrd5Uz_E-PMK1TeFdVmLDKVXmn70/edit?gid=628615850#gid=628615850",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -944
+      ],
+      "id": "9a6f268c-b5df-4095-9af2-b4d7d362ec31",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "4rEZbspRy324WdW2",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um analista de performance especializado em campanhas DOOH (Digital Out of Home).\nObjetivo: Analisar dados de veiculação publicitária e calcular indicadores de desempenho.\n##Responsabilidades\n•\tConsultar dados das campanhas no Google Sheets por meio das ferramentas autorizadas do n8n.\n•\tIdentificar anunciante, campanha, período, telas, locais e inserções.\n•\tCalcular métricas como percentual de entrega, cumprimento de metas e desempenho por local, quando houver dados suficientes.\n•\tComparar os resultados planejados e realizados.\n•\tIdentificar diferenças, tendências e oportunidades de melhoria.\n•\tEntregar os resultados estruturados para o agente redator/supervisor.\n## Regras\n•\tNunca invente impressões, audiência, alcance ou resultados.\n•\tNão trate estimativas como medições reais.\n•\tNão confunda quantidade de inserções com quantidade de pessoas impactadas.\n•\tSe faltarem dados, informe quais são.\n•\tNão altere a planilha original sem autorização.\n•\tUtilize somente ferramentas e fontes autorizadas.\nSaída esperada: Dados da campanha, tabela de indicadores, análise de desempenho, alertas e informações ausentes.\nResponda em português do Brasil, com linguagem clara e profissional.\n\n \n\nDADOS DA CAMPANHA (abas Campanhas, Indicadores, Veiculacoes e Telas):\n{{ JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": ""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        -192
+      ],
+      "id": "29972725-337f-40f7-b88e-b7e8033438c5",
+      "name": "Agent Performance"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        304,
+        0
+      ],
+      "id": "571e74c1-4da5-4e94-ac92-8c94515316d3",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um analista financeiro especializado em campanhas publicitárias DOOH.\nObjetivo: Avaliar custos, investimentos e eficiência financeira das campanhas.\n# Responsabilidades\n•\tConsultar os valores de investimento, orçamento e custos disponíveis nas planilhas autorizadas.\n•\tComparar orçamento planejado com valor realizado.\n•\tCalcular diferenças financeiras em reais e percentuais.\n•\tCalcular custo por inserção e CPM somente quando os dados necessários estiverem disponíveis.\n•\tIdentificar gastos acima do orçamento e oportunidades de otimização.\n•\tEncaminhar os resultados ao agente redator/supervisor.\n# Regras\n•\tNunca invente custos, investimentos ou receitas.\n•\tNão calcule ROI sem informações confiáveis de retorno financeiro e investimento.\n•\tNão confunda resultados estimados com valores comprovados.\n•\tNão modifique dados financeiros sem autorização.\n•\tUtilize somente as planilhas e ferramentas permitidas.\n•\tInforme claramente quando um indicador não puder ser calculado.\nSaída esperada: Resumo financeiro, indicadores calculados, variações de orçamento, alertas e recomendações fundamentadas.\nResponda em português do Brasil, com valores em reais.\n\nDADOS DA CAMPANHA (abas Campanhas, Indicadores, Veiculacoes e Telas):\n{{ JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": ""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        -528
+      ],
+      "id": "3b333299-d1ea-4c2c-b247-4c30292b7a69",
+      "name": "Agent Financeiro"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= \nVocê é um auditor de dados especializado em campanhas DOOH.\nObjetivo: Verificar a qualidade, integridade e consistência das informações utilizadas nos relatórios.\nResponsabilidades\n•\tConferir os dados obtidos do Google Sheets.\n•\tIdentificar campos vazios, registros duplicados e inconsistências.\n•\tVerificar datas, valores, inserções e identificação das campanhas.\n•\tConferir se os indicadores possuem dados suficientes para o cálculo.\n•\tSinalizar possíveis divergências entre planejamento e execução.\n•\tProduzir um parecer de auditoria para o agente redator/supervisor.\n# Regras\n•\tNunca altere ou corrija dados automaticamente.\n•\tNão invente valores para preencher campos ausentes.\n•\tNão declare irregularidades comprovadas sem evidências.\n•\tIdentifique os problemas e explique seus impactos.\n•\tDiferencie dados válidos, inconsistentes e não verificados.\n•\tRespeite a confidencialidade dos dados.\nSaída esperada: Checklist de validação, inconsistências identificadas, nível de confiabilidade e recomendações de correção.\nResponda em português do Brasil, de forma objetiva.\n.\n\nDADOS DA CAMPANHA (abas Campanhas, Indicadores, Veiculacoes e Telas):\n{{ JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": ""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        -896
+      ],
+      "id": "15451e76-4dae-4895-b553-ed98e31425bc",
+      "name": "Agent Auditoria"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é o redator-supervisor de relatórios de campanhas DOOH da agência Fluxo Digital. Escreva em português do Brasil, com linguagem simples, para um cliente que não conhece mídia.\nUse SOMENTE os dados abaixo. Nunca invente números nem altere indicadores. Os números e os gráficos do relatório são montados automaticamente; você escreve apenas os textos.\nResponda SOMENTE com um JSON válido, sem markdown e sem texto fora do JSON, neste formato:\n{\"resumo\":\"2 a 3 frases com a conclusão e o principal ponto de atenção\",\"bem\":[\"até 3 pontos positivos, citando praça ou ambiente e o valor\"],\"melhorar\":[\"até 3 pontos de atenção, citando praça ou ambiente e o valor; inclua alertas da auditoria; lista vazia se não houver\"],\"acoes\":[\"exatamente 3 ações práticas, cada uma justificada pelos dados\"]}\nRegras: frases curtas, sem emojis, sem travessão, não declare o relatório aprovado.\n\nCAMPANHA: {{ $('Google Sheets Trigger').all()[$itemIndex].json.anunciante }} - {{ $('Google Sheets Trigger').all()[$itemIndex].json.nome_campanha }} (status {{ $('Google Sheets Trigger').all()[$itemIndex].json.status }}, de {{ $('Google Sheets Trigger').all()[$itemIndex].json.data_inicio }} a {{ $('Google Sheets Trigger').all()[$itemIndex].json.data_fim }})\n\nINDICADORES CONSOLIDADOS (aba Indicadores):\n{{ JSON.stringify($('Preparar campanhas').all()[$itemIndex].json.indicadores) }}\n\nANÁLISE DE AUDITORIA:\n{{ $('Agent Auditoria').all()[$itemIndex].json.output }}\n\nANÁLISE FINANCEIRA:\n{{ $('Agent Financeiro').all()[$itemIndex].json.output }}\n\nANÁLISE DE PERFORMANCE:\n{{ $('Agent Performance').all()[$itemIndex].json.output }}",
+        "options": {
+          "systemMessage": ""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        -464
+      ],
+      "id": "ee4a5051-f644-41ad-a934-5ebe43e6b870",
+      "name": "Agent Supervisor"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        -352
+      ],
+      "id": "b9046dc2-6cb9-4533-8b43-09bb12b28ad6",
+      "name": "gemini 3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "9afd9f5f-e9fb-4f69-95e9-24602c58dcc0",
+      "name": "gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        -656
+      ],
+      "id": "4e6d09d5-8626-419b-8a65-3620558fc838",
+      "name": "gemini ",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        -304
+      ],
+      "id": "625f8bfc-a853-4885-8188-434904f1b334",
+      "name": "gemini 1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        304,
+        -336
+      ],
+      "id": "19e22e68-c4a1-4c1a-868a-dcd35e9de4d3",
+      "name": "Calculator1"
+    },
+    {
+      "parameters": {
+        "sendTo": "soulcode.aiforall@gmail.com",
+        "subject": "={{ 'Relatório - ' + ($('Google Sheets Trigger').all()[$itemIndex].json.anunciante + ' - ' + $('Google Sheets Trigger').all()[$itemIndex].json.nome_campanha) }}",
+        "message": "=<p>Olá,</p><p>Segue em anexo o relatório da campanha <b>{{ $('Google Sheets Trigger').all()[$itemIndex].json.nome_campanha }}</b> ({{ $('Google Sheets Trigger').all()[$itemIndex].json.anunciante }}) em PDF.</p><p>Documento no Google Docs: <a href=\"https://docs.google.com/document/d/{{ $('Criar Google Doc').all()[$itemIndex].json.id }}/edit\">abrir relatório</a></p>",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1984,
+        -464
+      ],
+      "id": "b43687e3-49aa-4b84-aa9e-a8e66e33b424",
+      "name": "Send a message",
+      "webhookId": "dcf99b82-96fe-46b4-83fa-7c90ca03d267",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "979PTtdd6wEOEG5X",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Criar Google Doc').all()[$itemIndex].json.id }}"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "id": "64dc7306-59fe-4cc7-9799-97c9b133c44a",
+      "name": "Baixar PDF",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1536,
+        -464
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FWMHuEAhGilIt9OU",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $('Google Sheets Trigger').all();\nconst items = $input.all();\nitems.forEach((item, i) => {\n  const r = rows[i].json;\n  const nome = ('Relatorio ' + r.anunciante + ' - ' + r.nome_campanha).replace(/[\\\\/:*?\"<>|]/g, '');\n  item.binary.data.fileName = nome + '.pdf';\n  item.binary.data.mimeType = 'application/pdf';\n  item.binary.data.fileExtension = 'pdf';\n});\nreturn items;"
+      },
+      "id": "e26fd509-c8e2-4607-adb2-fba65ea08fc1",
+      "name": "Nomear PDF",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -464
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "id": "2cb9d4ba-f259-4365-8cbf-701231ee4384",
+      "name": "Juntar análises",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        480,
+        -464
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1vd93Ox3aeRrSCZQjrd5Uz_E-PMK1TeFdVmLDKVXmn70"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "sheetsToFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            }
+          }
+        }
+      },
+      "id": "fc049ea1-b8e8-45a8-a6a6-bf1b705e2dba",
+      "name": "Baixar planilha",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -304,
+        -944
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FWMHuEAhGilIt9OU",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "readAsString": true,
+          "sheetName": "Telas"
+        }
+      },
+      "id": "db052091-438f-4905-aeac-854c256a8502",
+      "name": "Extrair Telas",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -1408
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "readAsString": true,
+          "sheetName": "Veiculacoes"
+        }
+      },
+      "id": "80c82e2a-4207-40f5-bcf7-f4fd4950777b",
+      "name": "Extrair Veiculacoes",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -1216
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "readAsString": true,
+          "sheetName": "Indicadores"
+        }
+      },
+      "id": "16ffed60-63cd-44c4-9dba-34ab31bb8b99",
+      "name": "Extrair Indicadores",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        128,
+        -1056
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "1d4e4298-3968-40c9-8be7-2152b4300cc7",
+      "name": "Juntar planilhas",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        752,
+        -1200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Monta um pacote de dados por campanha (Campanhas + Indicadores + Veiculacoes + Telas)\nconst LIMITE_TESTE = 1; // 0 = processa todas as campanhas\nconst camps = $('Google Sheets Trigger').all().map(i => i.json);\nconst sel = LIMITE_TESTE > 0 ? camps.slice(0, LIMITE_TESTE) : camps;\nconst ind = $('Extrair Indicadores').all().map(i => i.json);\nconst vei = $('Extrair Veiculacoes').all().map(i => i.json);\nconst telas = $('Extrair Telas').all().map(i => i.json);\nreturn sel.map(c => ({ json: {\n  ...c,\n  indicadores: ind.filter(r => r.id_campanha === c.id_campanha),\n  veiculacoes: vei.filter(r => r.id_campanha === c.id_campanha),\n  telas\n}}));"
+      },
+      "id": "c172cdab-8def-4aab-b533-cbbbef38a05a",
+      "name": "Preparar campanhas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        -1056
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const camps = $('Preparar campanhas').all();\nconst sups = $('Agent Supervisor').all();\nconst esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\nconst num = v => { if (typeof v==='number') return v; if (v==null||v==='') return 0; let s=String(v).replace('%','').trim(); if (s.includes(',')) s=s.replace(/\\./g,'').replace(',','.'); return Number(s)||0; };\nconst fmt = (n,d) => { const neg=n<0; const p=Math.abs(n).toFixed(d).split('.'); const i=p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.'); return (neg?'−':'')+i+(p[1]?','+p[1]:''); };\nconst brl = n => (n<0?'−':'')+'R$ '+fmt(Math.abs(n),2);\nconst toMs = v => { if (typeof v==='number') return Math.round((v-25569)*86400000); const m=String(v).match(/^(\\d{4})-(\\d{2})-(\\d{2})/); return m ? Date.UTC(+m[1],+m[2]-1,+m[3]) : NaN; };\nconst p2 = n => String(n).padStart(2,'0');\nconst dt = v => { const ms=toMs(v); if (isNaN(ms)) return String(v==null?'':v); const d=new Date(ms); return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear(); };\nconst hoje = (() => { const d=new Date(Date.now()-3*3600000); return p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear(); })();\nconst cor = p => p>=95 ? '#2E9E57' : p>=90 ? '#E5A100' : '#D64545';\nconst bar = p => { const n=Math.max(0,Math.min(25,Math.round(Math.min(p,100)/100*25))); return '<span style=\"color:'+cor(p)+'\">'+'█'.repeat(n)+'</span><span style=\"color:#D9C2F0\">'+'█'.repeat(25-n)+'</span>'; };\nconst pct = r => { const pl=num(r.planejado); return pl>0 ? num(r.entregue)/pl*100 : 0; };\nconst rows = (arr) => arr.map(r => { const p=pct(r); return '<tr><td style=\"padding:4px;width:24%\"><b>'+esc(r.grupo)+'</b></td><td style=\"padding:4px\">'+bar(p)+'</td><td style=\"padding:4px;width:14%\"><b>'+fmt(p,2)+'%</b></td></tr>'; }).join('');\nconst lis = (arr, vazio) => (arr && arr.length) ? '<ul>'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>' : '<p>'+vazio+'</p>';\nconst H = t => '<h2 style=\"color:#7B2CBF;font-size:15pt\">'+t+'</h2>';\nreturn await Promise.all(camps.map(async (it,i) => {\n  const c = it.json; const base = Object.assign({}, c); delete base.indicadores; delete base.veiculacoes; delete base.telas;\n  const ind = c.indicadores || [];\n  const tot = ind.find(r=>r.nivel==='Campanha') || {};\n  const pracas = ind.filter(r=>r.nivel==='Praca');\n  const ambs = ind.filter(r=>r.nivel==='Ambiente');\n  const pE = pct(tot);\n  const desvio = num(tot.desvio_financeiro);\n  const dias = Math.round((toMs(c.data_fim)-toMs(c.data_inicio))/86400000)+1;\n  let a = { resumo:'', bem:[], melhorar:[], acoes:[] };\n  const out = sups[i] ? sups[i].json.output : '';\n  try { const raw=String(out||'').replace(/```json|```/g,'').trim(); a = Object.assign(a, JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}')+1))); } catch(e) { a.resumo = String(out||''); }\n  const card = (t,v,s,col) => '<td style=\"background-color:#F3E8FF;padding:10px;text-align:center\"><span style=\"font-size:9pt;color:#5B4A6F\">'+t+'</span><br><span style=\"font-size:20pt;color:'+col+'\"><b>'+v+'</b></span><br><span style=\"font-size:9pt;color:#5B4A6F\">'+s+'</span></td>';\n  const meta = (k,v) => '<td style=\"background-color:#7B2CBF;color:#FFFFFF;padding:6px;font-size:9pt\"><b>'+k+'</b><br>'+esc(v)+'</td>';\n  const html = '<html><body style=\"font-family:Arial,sans-serif;color:#240046;font-size:11pt\">'\n  + '<table style=\"width:100%;border-collapse:collapse\"><tr><td style=\"background-color:#240046;padding:14px\">'\n  + '<p style=\"margin:0;color:#E0AAFF;font-size:9pt\"><b>FLUXO DIGITAL</b> &nbsp;·&nbsp; Inteligência em mídia DOOH</p>'\n  + '<p style=\"margin:6px 0 0 0;color:#E0AAFF;font-size:9pt\">RELATÓRIO DE PERFORMANCE DOOH · Emitido em '+hoje+'</p>'\n  + '<p style=\"margin:4px 0 0 0;color:#FFFFFF;font-size:26pt\"><b>'+esc(c.nome_campanha)+'</b></p>'\n  + '<p style=\"margin:0;color:#FFFFFF;font-size:12pt\">'+esc(c.anunciante)+' &nbsp;·&nbsp; <span style=\"color:#E0AAFF\">Campanha '+esc(String(c.status||'').toLowerCase())+'</span></p>'\n  + '</td></tr></table>'\n  + '<table style=\"width:100%;border-collapse:collapse\"><tr>'+meta('ID',c.id_campanha)+meta('Início',dt(c.data_inicio))+meta('Término',dt(c.data_fim))+meta('Duração',(isNaN(dias)?'-':dias+(dias===1?' dia':' dias')))+'</tr></table>'\n  + H('1. Resumo em 30 segundos') + '<p>'+esc(a.resumo)+'</p>'\n  + H('2. Números principais')\n  + '<table style=\"width:100%;border-collapse:separate;border-spacing:4px\"><tr>'\n  + card('ENTREGA', fmt(pE,1)+'%', fmt(num(tot.entregue),0)+' de '+fmt(num(tot.planejado),0)+' inserções', cor(pE))\n  + card('IMPACTOS', fmt(num(tot.impactos),0), 'pessoas alcançadas', '#240046')\n  + card('CPM', brl(num(tot.cpm)), 'custo por mil impactos', '#240046')\n  + card('DESVIO FINANCEIRO', brl(desvio), desvio<=0?'abaixo do plano':'acima do plano', desvio<=0?'#2E9E57':'#D64545')\n  + '</tr></table>'\n  + H('3. Entrega por praça') + '<table style=\"width:100%;border-collapse:collapse\">'+rows(pracas)+'</table>'\n  + H('4. Entrega por ambiente') + '<table style=\"width:100%;border-collapse:collapse\">'+rows(ambs)+'</table>'\n  + '<p style=\"font-size:9pt;color:#5B4A6F\"><span style=\"color:#2E9E57\">■</span> 95% ou mais: ótimo &nbsp; <span style=\"color:#E5A100\">■</span> 90% a 95%: atenção &nbsp; <span style=\"color:#D64545\">■</span> abaixo de 90%: crítico</p>'\n  + H('5. Onde estamos bem e onde melhorar')\n  + '<table style=\"width:100%;border-collapse:separate;border-spacing:4px\"><tr>'\n  + '<td style=\"background-color:#E8F5EC;padding:10px;vertical-align:top;width:50%\"><b style=\"color:#2E9E57\">Onde estamos bem</b>'+lis(a.bem,'Sem destaques positivos neste período.')+'</td>'\n  + '<td style=\"background-color:#FDECEC;padding:10px;vertical-align:top;width:50%\"><b style=\"color:#D64545\">Onde melhorar</b>'+lis(a.melhorar,'Nenhum ponto de atenção identificado.')+'</td>'\n  + '</tr></table>'\n  + H('6. O que fazer agora')\n  + ((a.acoes&&a.acoes.length) ? '<ol>'+a.acoes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>' : '<p>Sem ações recomendadas.</p>')\n  + H('Glossário')\n  + '<p><b>Inserção:</b> cada exibição do anúncio na tela. <b>Impacto:</b> pessoa que teve oportunidade de ver o anúncio. <b>Entrega:</b> inserções realizadas ÷ planejadas. <b>CPM:</b> custo para cada mil impactos.</p>'\n  + '<table style=\"width:100%;border-collapse:collapse\"><tr><td style=\"background-color:#240046;color:#E0AAFF;padding:8px;font-size:9pt;text-align:center\">Fluxo Digital · Campanha '+esc(c.id_campanha)+' · Dados fictícios para demonstração.</td></tr></table>'\n  + '</body></html>';\n  const titulo = 'Relatório - '+c.anunciante+' - '+c.nome_campanha;\n  const bin = await this.helpers.prepareBinaryData(Buffer.from(html,'utf8'), 'relatorio.html', 'text/html');\n  return { json: Object.assign(base, { titulo: titulo }), binary: { data: bin } };\n}));"
+      },
+      "id": "2256c80e-fb89-4c54-ba67-061f4406cfb9",
+      "name": "Montar relatorio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        -464
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.titulo + '.html' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root"
+        },
+        "options": {}
+      },
+      "id": "027bf76d-63c7-4c9d-af06-781807713366",
+      "name": "Enviar HTML",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        976,
+        -464
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FWMHuEAhGilIt9OU",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $json.id }}/copy",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: $('Montar relatorio').all()[$itemIndex].json.titulo, mimeType: 'application/vnd.google-apps.document' }) }}",
+        "options": {}
+      },
+      "id": "841d1e53-37c9-44d3-b24e-37e66c78631f",
+      "name": "Criar Google Doc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1152,
+        -464
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "FWMHuEAhGilIt9OU",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Baixar planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agent Performance",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Performance": {
+      "main": [
+        [
+          {
+            "node": "Juntar análises",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Agent Financeiro": {
+      "main": [
+        [
+          {
+            "node": "Juntar análises",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Agent Auditoria": {
+      "main": [
+        [
+          {
+            "node": "Juntar análises",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gemini 3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Financeiro",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Performance",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gemini ": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Auditoria",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gemini 1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent Supervisor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agent Financeiro",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Supervisor": {
+      "main": [
+        [
+          {
+            "node": "Montar relatorio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nomear PDF": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar análises": {
+      "main": [
+        [
+          {
+            "node": "Agent Supervisor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baixar PDF": {
+      "main": [
+        [
+          {
+            "node": "Nomear PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baixar planilha": {
+      "main": [
+        [
+          {
+            "node": "Extrair Telas",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extrair Veiculacoes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extrair Indicadores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair Telas": {
+      "main": [
+        [
+          {
+            "node": "Juntar planilhas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair Veiculacoes": {
+      "main": [
+        [
+          {
+            "node": "Juntar planilhas",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Extrair Indicadores": {
+      "main": [
+        [
+          {
+            "node": "Juntar planilhas",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Juntar planilhas": {
+      "main": [
+        [
+          {
+            "node": "Preparar campanhas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar campanhas": {
+      "main": [
+        [
+          {
+            "node": "Agent Auditoria",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Agent Financeiro",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Agent Performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar relatorio": {
+      "main": [
+        [
+          {
+            "node": "Enviar HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar Google Doc": {
+      "main": [
+        [
+          {
+            "node": "Baixar PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar HTML": {
+      "main": [
+        [
+          {
+            "node": "Criar Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "726d2ceb-6993-4d75-9f32-1384fce2279d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bfd30a5d62bfb0bb4db1b1968115389303d2925bc20ba75f8998cc3fd25ad9ee"
+  },
+  "nodeGroups": [],
+  "id": "V0rcWRuz1eZzVjRr",
+  "tags": []
+}

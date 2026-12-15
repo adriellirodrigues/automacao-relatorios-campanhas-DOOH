@@ -1,3 +1,6 @@
+https://www.canva.com/design/DAHdaz0l2aI/MqLTQve-HPJ8UlS_HqEeLA/edit
+
+
 # automacao-inteligente-relat-rios-campanhas-DOOH
 Automação inteligente de relatórios de campanhas DOOH
 

@@ -1,7 +1,8 @@
-https://www.canva.com/design/DAHdaz0l2aI/MqLTQve-HPJ8UlS_HqEeLA/edit
+Ver apresentação no Canva:
+ ### https://www.canva.com/design/DAHdaz0l2aI/MqLTQve-HPJ8UlS_HqEeLA/edit
+-----------------------------------------------------------------------------
 
-
-# automacao-inteligente-relat-rios-campanhas-DOOH
+## Automacao-inteligente-relat-rios-campanhas-DOOH
 Automação inteligente de relatórios de campanhas DOOH
 
 
